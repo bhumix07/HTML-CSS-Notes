@@ -1,11 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhumika Chouhan - Resume</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      background: #e5e7eb;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      padding: 13mm 15mm 11mm 15mm;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .page {
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      border-bottom: 1.5px solid #0f294a;
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+    }
+    header h1 {
+      font-size: 21pt;
+      font-weight: 700;
+      color: #0f294a;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .contact-bar {
+      font-size: 9pt;
+      color: #374151;
+    }
+    .contact-bar a {
+      color: #0f294a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-bar span.sep {
+      margin: 0 6px;
+      color: #9ca3af;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 8.5px;
+    }
+    h2 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #0f294a;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+    }
+    p {
+      font-size: 9.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+    }
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+      font-size: 9pt;
+      line-height: 1.42;
+    }
+    .skills-list li strong {
+      color: #111827;
+    }
+
+    /* Projects & Training */
+    .entry {
+      margin-bottom: 6.5px;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 9.5pt;
+    }
+    .entry-title {
+      font-weight: 700;
+      color: #111827;
+    }
+    .entry-meta {
+      font-size: 8.7pt;
+      font-style: italic;
+      color: #4b5563;
+    }
+    .tech-stack {
+      font-size: 8.6pt;
+      font-style: italic;
+      color: #374151;
+      margin: 1px 0 2.5px 0;
+    }
+    ul.bullets {
+      padding-left: 15px;
+      font-size: 8.95pt;
+      line-height: 1.36;
+    }
+    ul.bullets li {
+      margin-bottom: 2px;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      line-height: 1.42;
+    }
+    .edu-left strong {
+      color: #111827;
+    }
+    .edu-right {
+      color: #374151;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1.5px solid #0f294a;
+      padding-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.6pt;
+      color: #374151;
+    }
+    footer strong {
+      color: #0f294a;
+    }
+  </style>
 </head>
 <body>
-    
-</body><h1>Hello </h1>
+  <div class="page">
+    <div>
+      <!-- TOP HEADER -->
+      <header>
+        <h1>Bhumika Chouhan</h1>
+        <div class="contact-bar">
+          <strong>Indore, Madhya Pradesh, India</strong>
+          <span class="sep">|</span>+91 8982475402
+          <span class="sep">|</span>bhumika200522@gmail.com
+          <span class="sep">|</span><a href="https://www.linkedin.com/in/bhumika-chouhan-a73b74366" target="_blank">LinkedIn</a>
+          <span class="sep">|</span><a href="https://github.com/bhumix07" target="_blank">GitHub</a>
+        </div>
+      </header>
+
+      <!-- PROFESSIONAL SUMMARY -->
+      <section>
+        <h2>Professional Summary</h2>
+        <p>
+          Computer Science undergraduate (2027) and Software Development Trainee with hands-on experience building full-stack web applications using Python, FastAPI, SQLAlchemy, React, and MySQL. Skilled in designing normalized relational databases, developing RESTful APIs with Pydantic validation, and delivering responsive user interfaces. Seeking an entry-level Python Web Developer role to contribute to scalable backend and web engineering teams.
+        </p>
+      </section>
+
+      <!-- TECHNICAL SKILLS -->
+      <section>
+        <h2>Technical Skills</h2>
+        <ul class="skills-list">
+          <li><strong>Languages:</strong> Python, JavaScript, SQL, HTML5, CSS3</li>
+          <li><strong>Frameworks &amp; Libraries:</strong> FastAPI, SQLAlchemy, React, NumPy, Pydantic</li>
+          <li><strong>Databases:</strong> MySQL, MongoDB</li>
+          <li><strong>Tools &amp; Platforms:</strong> Git, GitHub, VS Code, Postman</li>
+          <li><strong>Core Concepts:</strong> REST API Design, CRUD Operations, ORM, JWT Authentication, Object-Oriented Programming (OOP)</li>
+        </ul>
+      </section>
+
+      <!-- PROJECTS -->
+      <section>
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Vision Pro</span>
+          </div>
+          <div class="tech-stack">Tech Stack: Python, FastAPI, SQLAlchemy, MySQL, HTML5, CSS3</div>
+          <ul class="bullets">
+            <li><strong>Built</strong> backend RESTful APIs using FastAPI and SQLAlchemy ORM to handle full CRUD operations against a MySQL database, enabling reliable data persistence.</li>
+            <li><strong>Implemented</strong> strict request and response schema validation using Pydantic to enforce data integrity and prevent malformed payloads at the API layer.</li>
+            <li><strong>Designed</strong> a responsive frontend interface with HTML5 and CSS3 integrated with backend endpoints for seamless end-to-end user interaction.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Smart Hire</span>
+          </div>
+          <div class="tech-stack">Tech Stack: Python, MySQL</div>
+          <ul class="bullets">
+            <li><strong>Architected</strong> a recruitment portal featuring user authentication and candidate profile management to streamline applicant onboarding and job workflows.</li>
+            <li><strong>Designed</strong> a normalized MySQL relational schema utilizing primary and foreign key constraints to maintain referential integrity across users, assessments, and applications.</li>
+            <li><strong>Automated</strong> academic eligibility filtering via SQL queries and built a skill-based MCQ assessment engine with instant auto-scoring and real-time application status tracking.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Blog Verse</span>
+          </div>
+          <div class="tech-stack">Tech Stack: Python, JavaScript, HTML5, CSS3, MySQL</div>
+          <ul class="bullets">
+            <li><strong>Developed</strong> a full-stack blogging platform supporting complete CRUD lifecycle management for articles and category-based content tagging.</li>
+            <li><strong>Implemented</strong> client-side JavaScript form validation and dynamic DOM rendering to improve input accuracy and provide responsive content updates without page friction.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TRAINING -->
+      <section>
+        <h2>Training</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Software Development Trainee — InfoBeans Foundation (ITEP Program)</span>
+            <span class="entry-meta">April 2026 – Present</span>
+          </div>
+          <ul class="bullets" style="margin-top: 2px;">
+            <li>Undergoing intensive industry-aligned training in Python, SQL, and AI fundamentals with practical focus on backend architecture and database integration.</li>
+            <li>Developing modular RESTful APIs, reusable React UI components, and end-to-end frontend-backend integrations while debugging and optimizing application workflows.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section>
+        <h2>Education</h2>
+        <div class="edu-row">
+          <span class="edu-left"><strong>B.Tech in Computer Science</strong> — Swami Vivekanand College of Engineering, Indore</span>
+          <span class="edu-right">2023 – 2027 | <strong>CGPA: 7.7</strong></span>
+        </div>
+        <div class="edu-row">
+          <span class="edu-left"><strong>Senior Secondary (Class XII), MP Board</strong> — Maa Kamla Vidhya Vihar, Indore</span>
+          <span class="edu-right">2022 – 2023 | <strong>71%</strong></span>
+        </div>
+        <div class="edu-row">
+          <span class="edu-left"><strong>High School (Class X), MP Board</strong> — Maa Kamla Vidhya Vihar, Indore</span>
+          <span class="edu-right">2020 – 2021 | <strong>85%</strong></span>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section style="margin-bottom: 0;">
+        <h2>Achievements</h2>
+        <ul class="bullets">
+          <li>Qualified the Cummins Scholarship Examination.</li>
+          <li>Completed structured C++ programming training conducted at college.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div><strong>Bhumika Chouhan</strong></div>
+      <div><strong>Date:</strong> December 11, 2026 &nbsp;|&nbsp; <strong>Place:</strong> Indore, Madhya Pradesh</div>
+    </footer>
+  </div>
+</body>
 </html>
