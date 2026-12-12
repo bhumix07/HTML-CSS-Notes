@@ -4,19 +4,169 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        
+    </style>
+
 </head>
 <body>
-    <button id="b1">Click Here</button>
+     
+    <form id = "form">
+        
+    </form>
 
     <script>
-        let btn = document.getElementById("b1")
+        let form = document.getElementById("form");
+        form.noValidate = true
 
-        btn.onclick=function(){
-            alert("button clicked Guysssssssss")
+        let heading = document.createElement("h1")
+        heading.innerHTML = "Login Form"
+        form.appendChild(heading)
+
+        let userdiv = document.createElement("div")
+        userdiv.style.marginBottom = "10px"
+
+        let userlabel = document.createElement("label")
+        userlabel.textContent = "Username: "
+        userlabel.htmlFor = "username"
+        let userinput = document.createElement("input")
+        userinput.type = "text"
+        userinput.id = "username"
+        userinput.placeholder = "Enter your username"
+        let userError = document.createElement("span");
+        userError.className = "error";
+        userdiv.append(userlabel, userinput, userError)
+        form.appendChild(userdiv)
+
+       
+
+        let maildiv = document.createElement("div")
+        maildiv.style.marginBottom = "10px"
+
+        let maillabel = document.createElement("label")
+        maillabel.textContent = "Email: "
+        maillabel.htmlFor = "email"
+        let mailinput = document.createElement("input")
+        mailinput.type = "email"
+        mailinput.id = "email"
+        mailinput.placeholder = "Enter your email"
+        let mailError = document.createElement("span");
+        mailError.className = "error";
+        maildiv.append(maillabel,mailinput, mailError)
+        form.appendChild(maildiv)
+
+        let passdiv = document.createElement("div")
+        passdiv.style.marginBottom = "10px"
+
+        let passlabel = document.createElement("label")
+        passlabel.textContent = "Password: "
+        passlabel.htmlFor = "password"
+        let passinput = document.createElement("input")
+        passinput.type = "password"
+        passinput.id = "password"
+        passinput.placeholder = "Enter your password"
+        let passError = document.createElement("span");
+        passError.className = "error";
+        passdiv.append(passlabel, passinput, passError)
+        form.appendChild(passdiv)
+
+        let submitbtn = document.createElement("button")
+        submitbtn.style.marginLeft = "50%"
+        submitbtn.textContent = "Submit"
+        submitbtn.type = "submit"
+        form.appendChild(submitbtn)
+        let message = document.createElement("p");
+        message.style.color = "green";
+        message.style.marginLeft = "50%";
+        form.appendChild(message);
+
+
+        function validateUsername(){
+            let name = userinput.value.trim()
+            if (name === ""){
+                userError.textContent = "Please enter a username."
+                return false
+            }
+            else if (name.length < 3){
+                userError.textContent = "Username must be at least 3 characters long."
+                return false
+            }
+            else{
+                userError.textContent = ""
+                return true
+            }
         }
-        btn.onclick=function(){
-            alert("button clicked againnn")
+         function validateEmail(){
+            let email = mailinput.value.trim()
+            if (email === ""){
+                mailError.textContent = "Please enter an email."
+                return false
+            }
+            else if (!email.includes("@")){
+                mailError.textContent = "Please enter a valid email."
+                return false
+            }
+            else if (!email.includes(".")){
+                mailError.textContent = "Please enter a valid email."
+                return false
+            }
+            else{
+                mailError.textContent = ""
+                return true
+            }
+
         }
+
+         function validatePassword(){
+            let pass = passinput.value.trim()
+            if (pass === ""){
+                passError.textContent = "Please enter a password."
+                return false
+            }
+            else if (pass.length < 8){
+                passError.textContent = "Password must be at least 8 characters long."
+                return false
+            }
+            else if (!/[A-Z]/.test(pass)){
+                passError.textContent = "Password must contain at least one uppercase letter."
+                return false
+            }
+            else if (!/[a-z]/.test(pass)){
+                passError.textContent = "Password must contain at least one lowercase letter."
+                return false
+            }
+            else if (!/[0-9]/.test(pass)){
+                passError.textContent = "Password must contain at least one number."
+                return false
+            }
+            else{
+                passError.textContent = ""
+                return true
+            }
+        }
+
+
+
+        userinput.addEventListener("input", validateUsername)
+        mailinput.addEventListener("input", validateEmail)
+        passinput.addEventListener("input", validatePassword)
+
+
+
+        form.addEventListener("submit", function(e){
+            e.preventDefault()
+            let isValidUserName = validateUsername()
+            let isValidEmail = validateEmail()
+            let isValidPassword = validatePassword()
+
+            if (isValidUserName && isValidEmail && isValidPassword){
+                message.textContent = "Form submitted successfully!"
+            }
+            else{
+                message.textContent = ""
+            }
+        })
     </script>
+
 </body>
 </html>
